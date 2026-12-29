@@ -1,0 +1,5 @@
+# Everybody gets the same files, on Windows too.
+* text=auto eol=lf
+*.png binary
+*.xlsx binary
+*.docx binary

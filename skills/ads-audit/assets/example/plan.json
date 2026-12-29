@@ -1,0 +1,399 @@
+{
+ "title": "Raagbox: plan for October to December 2026",
+ "subtitle": "What happened, what is missing, and what we will do next",
+ "inputs": [
+  "150 bookings a week, 3 of 100 visits, 20 of 100: aims set in this plan",
+  "₹75, ₹25, ₹85, ₹15, ₹70, ₹65, ₹30, ₹5 of every ₹100: the planned split",
+  "₹200, ₹50: aims for the cost of a booking and of an opened form",
+  "20 October, 8 November: Dussehra and Diwali 2026, from the calendar",
+  "20 to 30 seconds, 14 days, 10%, 5%: rules of this plan",
+  "₹5,000: a round amount to compare the platforms",
+  "₹1,200 a month: the fee, from Raagbox"
+ ],
+ "blocks": [
+  {"p": "Google brought 1,067 of the 1,349 bookings that came from ads between 29 June and 27 September. A booking cost ₹257 there and ₹676 on Facebook and Instagram, which we call Meta."},
+  {
+   "p": "On 17 August the booking form got one more page. It asks for the child's school and a parent's number. Bookings fell from about 157 a week to about 71, and the ads cost about the same as before."
+  },
+  {
+   "p": "In October we take that page out and count every booking on both platforms. In November we test new films and a page for each town. In December we put more money on what brings children and adults into a class."
+  },
+  {"note": "A booking here means a free first class, booked on the website."},
+  {"h1": "Bookings were steady, then they halved"},
+  {"p": "In these three months ₹4,65,184 went to ads: ₹2,74,593 to Google and ₹1,90,591 to Meta."},
+  {
+   "fig": {
+    "name": "trend",
+    "kind": "trend",
+    "alt": "Two line charts by week. Bookings stay near 157 a week until 16 August and near 71 after it. Ad spend stays between 25 and 42 thousand rupees a week.",
+    "panels": [
+     {"title": "Bookings per week", "values": {"tab": "Week by week", "table": "", "column": "Bookings, counted by GA4"}, "mark": ["20 Jul", "17 Aug", "21 Sep"]},
+     {"title": "Ad spend per week", "values": {"tab": "Week by week", "table": "", "column": "Both"}, "mark": ["20 Jul", "21 Sep"]}
+    ],
+    "events": [{"at": "6 Jul", "text": "Performance Max starts, 6 Jul"}, {"at": "17 Aug", "text": "New form page, 17 Aug"}],
+    "note": "Each point is one week, named by its Monday. Source: GA4, Google Ads, Meta Ads."
+   }
+  },
+  {
+   "p": "Two things changed on 17 August. The form got the extra page, and the Google ads began to open a new page about classes in Jaipur. That new page brings more bookings than any other page, so the form is the reason. 1,269 people saw the extra page and 550 went on."
+  },
+  {"h1": "Search brought most bookings, the rest mostly visits"},
+  {
+   "fig": {
+    "name": "money",
+    "kind": "people",
+    "alt": "For 5,000 rupees Google brought about 19 bookings and Meta about 7.",
+    "title": "What ₹5,000 of ads brought",
+    "word": "bookings",
+    "rows": [["Google", 19, "₹257 for one booking"], ["Meta", 7, "₹676 for one booking"]],
+    "note": "29 June to 27 September 2026, counted by GA4."
+   }
+  },
+  {"p": "Meta sent 34,206 visits and 282 bookings. Of 100 visits from Meta, 13 stayed to read. From Google it was 52."},
+  {
+   "table": {
+    "first": false,
+    "widths": [1, 1],
+    "header": ["What worked", "What did not"],
+    "rows": [
+     [
+      "**Search for music classes.** 560 bookings, at ₹159 to ₹198 each until the form changed.",
+      "**Performance Max, where Google picks the place.** ₹94,437 for 118 bookings. It met people who look for free songs and ringtones."
+     ],
+     [
+      "**The film \"First song at 6\".** A girl plays her first song. ₹35 for an opened form, the lowest of all Meta ads.",
+      "**Ads that ask for clicks.** ₹52,896 for 23,264 page opens and no booking."
+     ],
+     [
+      "**Parents.** People of 35 to 54 made 641 of 1,017 bookings from Search, at ₹96 each.",
+      "**YouTube views.** ₹24,560 and no booking. The ads ran on a cartoon channel and a rhymes app."
+     ],
+     ["**Evenings.** From 6 to 9 a booking cost ₹156, against ₹242 over the whole day.", "**The 50% festival offer.** ₹181 for an opened form, and fewer people click on it every week."]
+    ]
+   }
+  },
+  {"h1": "How a family picks a music class"},
+  {
+   "p": "You know this better than we do, and the ads should show it. A mother or a father types the search, often in the evening when the child is home. They want to know who teaches, how far it is and what it costs. The child decides after the first class."
+  },
+  {
+   "fig": {
+    "name": "who",
+    "kind": "pair",
+    "alt": "Bookings on Google by time of day: 352 between 6 and 9 pm, the most of any part of the day. Beside it, 6 of 10 bookings from Search come from people of 35 to 54.",
+    "split": 0.62,
+    "left": {
+     "kind": "columns",
+     "title": "When people book, on Google",
+     "rows": {
+      "tab": "Google day and time",
+      "table": "By time of day",
+      "column": "Bookings",
+      "names": {"Midnight to 6 am": "Night", "6 am to 10 am": "6 to 10 am", "10 am to 2 pm": "10 am to 2", "2 pm to 6 pm": "2 to 6 pm", "6 pm to 9 pm": "6 to 9 pm", "9 pm to midnight": "After 9"}
+     },
+     "highlight": ["6 to 9 pm"],
+     "height": 92,
+     "note": "29 June to 27 September 2026. Source: Google Ads."
+    },
+    "right": {
+     "kind": "one_in",
+     "title": "6 of 10 who book are parents",
+     "on": 6,
+     "of": 10,
+     "line": 5,
+     "icon_on": "woman",
+     "icon": "man",
+     "text": "641 of 1,017 bookings from Search came from people of 35 to 54."
+    }
+   }
+  },
+  {
+   "p": "Dussehra is on 20 October and Diwali on 8 November. Many families travel then, and new classes start after the holidays. So October is for repair, and the first new films go out in the week after Diwali."
+  },
+  {"h1": "What is missing today"},
+  {
+   "fig": {
+    "name": "steps",
+    "kind": "bars",
+    "alt": "Since 17 August 2,380 people chose an instrument and 1,430 chose a time. 1,269 saw the school page, 550 gave a phone number and 423 booked.",
+    "title": "Where people stop on the booking form",
+    "steps": true,
+    "highlight": ["School and parent, new"],
+    "rows": {
+     "tab": "Steps to the booking",
+     "table": "Since the new page, 17 August to 27 September",
+     "column": "People",
+     "names": {
+      "1. Choose an instrument": "Choose an instrument",
+      "2. Choose a time": "Choose a time",
+      "3. School and parent, new": "School and parent, new",
+      "4. Phone number": "Phone number",
+      "5. Booked": "Booked"
+     }
+    },
+    "note": "People, 17 August to 27 September 2026. Source: GA4."
+   }
+  },
+  {
+   "table": {
+    "widths": [14, 45, 41],
+    "header": ["Where", "What is missing", "What it leads to"],
+    "rows": [
+     ["Form", "The page about school and parent stands before the booking.", "About 86 bookings a week are lost."],
+     ["Counting", "Meta counts a form that is opened, not a class that is booked.", "Meta looks for people who open forms: 2,171 opened, 282 booked."],
+     ["Campaigns", "35% of the money went outside Rajasthan and Madhya Pradesh.", "Only 6% of the bookings came from there."],
+     ["Ads", "Two of eight Meta ads speak to parents.", "They gave 86% of the opened forms with 39% of the money."],
+     ["Page", "No town, no fee and no teacher on the first screen.", "The home page brings 1.2 bookings from 100 visits, the Jaipur page 3.1."],
+     ["Overall", "No ad reminds the people who opened the form.", "People who were close to booking see the same ads as all others."]
+    ]
+   }
+  },
+  {"h1": "The ways we could go, and what we choose"},
+  {
+   "table": {
+    "widths": [24, 34, 42],
+    "header": ["Question", "Ways to go", "Our choice"],
+    "rows": [
+     ["Where do we show ads?", "All of India, one state, or two states", "Two states, Rajasthan first. A learner has to reach the class."],
+     ["Whom do we speak to?", "Everyone, parents only, or parents first", "Parents first, because they book most. Adults who want to learn keep their own ads."],
+     ["What do we ask the ads for?", "Clicks, opened forms, or bookings", "Bookings. Clicks brought 23,264 page opens and no booking."],
+     ["Which platform?", "Google only, half and half, or Google first", "Google first. Meta gets more when it counts bookings."],
+     ["More money now, or repair first?", "Add money now, or repair and then add", "Repair first. Today every second booking is lost in the form."]
+    ]
+   }
+  },
+  {"h1": "Our strategy"},
+  {"h2": "What Raagbox should be known for"},
+  {
+   "p": "An app can teach songs on a screen. Raagbox has teachers whom a family can meet. Every ad, page and message should repeat three things: **a teacher in your town, a free first class, and a fee you see before you start.**"
+  },
+  {"h2": "Where: Rajasthan first"},
+  {
+   "fig": {
+    "name": "places",
+    "kind": "hundred",
+    "alt": "Of every 100 rupees, 46 went to Rajasthan, 18 to Madhya Pradesh and 35 to other places. From October to December: 65 to Rajasthan, 30 to Madhya Pradesh and 5 to other places.",
+    "title": "Where every ₹100 of ad money goes",
+    "parts": ["Rajasthan", "Madhya Pradesh", "Other places"],
+    "colours": {"Other places": "grey"},
+    "rows": [["Last three months", {"tab": "Core markets", "table": "", "column": "Both"}], ["October to December", [65, 30, 5]]]
+   }
+  },
+  {
+   "p": "We show ads to people who live in these two states. Jaipur, Kota and Indore come first, because the classes are there. The last ₹5 are for people who search for the name Raagbox from anywhere."
+  },
+  {"h2": "Who: the parent and the adult learner"},
+  {
+   "fig": {
+    "name": "people",
+    "kind": "personas",
+    "alt": "Two groups. The parent books for a child of 5 to 14 and worries about quitting after a month. The adult learner books for themselves and worries about being too old.",
+    "people": [
+     {
+      "who": "The parent",
+      "sub": "35 to 54. Books for a child of 5 to 14",
+      "icon": "family",
+      "colour": "accent",
+      "width": 1.25,
+      "rows": [
+       ["Wants", "A patient teacher close to home, and a child who stays with it"],
+       ["Worries about", "Paying for months when the child stops after four weeks"],
+       ["Asks first", "Who teaches, and what does it cost?"]
+      ],
+      "say": "पहली क्लास मुफ़्त। पहले टीचर से मिलिए।"
+     },
+     {
+      "who": "The adult learner",
+      "sub": "18 to 34. Books for themselves",
+      "icon": "man",
+      "rows": [["Wants", "To play one song well"], ["Worries about", "Being the oldest beginner in the room"], ["Asks first", "Is there a class after work?"]],
+      "say": "Your first song by Diwali"
+     }
+    ]
+   }
+  },
+  {"p": "The Hindi line says: the first class is free, meet the teacher first. Please correct these notes with what your front desk hears."},
+  {"h2": "What we will say"},
+  {
+   "fig": {
+    "name": "ads",
+    "kind": "ads",
+    "alt": "Sketches of three ads. For parents: her first song, at six. For parents in Hindi: meet the teacher first. For adults: evening classes after work.",
+    "title": "Sketches of the first three ads",
+    "cards": [
+     {
+      "who": "For the parent",
+      "line": "Her first song, at six",
+      "button": "Book a free class",
+      "means": "The film that works, with three new children.",
+      "hint": "Film, 24 seconds",
+      "icon": "child",
+      "colour": "accent"
+     },
+     {
+      "who": "For the parent",
+      "line": "पहले टीचर से मिलिए, फिर तय कीजिए",
+      "button": "मुफ़्त क्लास बुक करें",
+      "means": "Meet the teacher first, then decide.",
+      "hint": "Film of a teacher, 30 seconds",
+      "icon": "woman",
+      "colour": "accent"
+     },
+     {
+      "who": "For the adult learner",
+      "line": "Evening classes, 10 minutes from work",
+      "button": "Book a free class",
+      "means": "Only where it is true: Jaipur and Indore.",
+      "hint": "Picture of our own room",
+      "icon": "man"
+     }
+    ]
+   }
+  },
+  {
+   "table": {
+    "widths": [21, 40, 39],
+    "header": ["Month", "For the parent", "For the adult learner"],
+    "rows": [
+     ["October\nBefore Diwali", "Two films that work stay on: the first song and Teacher Meera", "None. The money stays on Search"],
+     ["November\nAfter Diwali", "Three children play their first song. One film for each teacher", "Evening classes in Jaipur and Indore"],
+     ["December\nWinter break", "A parent tells what changed at home", "A learner plays after three months"]
+    ]
+   }
+  },
+  {
+   "bullets": [
+    "**A person in every picture.** The two ads with a child and a teacher won. The strings of a sitar and the empty rooms did not.",
+    "**Two old lines stop:** \"India's No.1 music school\", because nobody can prove it, and \"50% off\", because the page does not offer it.",
+    "**Films of 20 to 30 seconds** with the name in the first five seconds."
+   ]
+  },
+  {"h2": "What we will ask the ads to bring"},
+  {
+   "fig": {
+    "name": "goals",
+    "kind": "hundred",
+    "alt": "What every 100 rupees asks for. Last three months: bookings 54, opened forms 27, page visits 11, video views 5, likes 2. October: bookings 75, opened forms 25. November and December: 85 and 15.",
+    "title": "What every ₹100 of ad money asks for",
+    "parts": ["Bookings", "Opened forms", "Page visits", "Views and likes"],
+    "rows": [["Last three months", [54, 27, 11, 8]], ["October", [75, 25, 0, 0]], ["November, December", [85, 15, 0, 0]]],
+    "note": "From November half of Meta's money asks for bookings and half for opened forms, to see which works better."
+   }
+  },
+  {"p": "Google gets ₹75 of every ₹100 in October and ₹70 from November on. Meta gets the rest. It grows only when it counts bookings and its cost comes close to Google's."},
+  {
+   "table": {
+    "widths": [48, 24, 28],
+    "header": ["What we watch", "Today", "Aim for the end of December"],
+    "rows": [["Bookings a week", "71", "150"], ["Cost of a booking, both platforms", "₹345", "₹200"], ["Bookings from 100 visits, home page", "1.2", "3"]]
+   }
+  },
+  {"note": "These are aims, not promises. We will correct them after the first month of right counting."},
+  {"h2": "A page that answers before it asks"},
+  {
+   "fig": {
+    "name": "page",
+    "kind": "phones",
+    "alt": "Left, the page today: no town, and a form before any reason to book. Right, the page we suggest: it names the towns, shows a teacher, the fee and a free first class.",
+    "left": {
+     "title": "Today",
+     "screen": [
+      {"logo": "Raagbox"},
+      {"title": "Discover the magic of music", "pin": 1},
+      {"text": "India's No.1 music school", "pin": 2},
+      {"field": "Choose an instrument", "pin": 3},
+      {"button": "Next"},
+      {"text": "Terms and conditions apply.", "pin": 4}
+     ],
+     "notes": ["No town and no age", "A claim nobody can check", "A form before any reason to book", "No fee, no teacher, no address"]
+    },
+    "right": {
+     "title": "What we suggest",
+     "screen": [
+      {"logo": "Raagbox"},
+      {"title": "Music classes in Jaipur, Kota and Indore", "pin": 1},
+      {"ask": "Who wants to learn?"},
+      {"choices": ["My child", "Me"], "pin": 2},
+      {"field": "Guitar, keyboard, tabla, singing"},
+      {"field": "Phone number"},
+      {"button": "Book a free first class", "pin": 3},
+      {"three": ["Meet the teacher", "₹1,200 a month", "5 minutes from the metro"], "pin": 4}
+     ],
+     "notes": ["Towns in the first line", "First asks who will learn", "One button, one promise", "Teacher, fee and address below it"]
+    }
+   }
+  },
+  {"p": "The school's name can wait until the class is booked. The page has to open faster too: on a slow phone the first words take 5 seconds."},
+  {"h2": "Counting, in the right order"},
+  {
+   "fig": {
+    "name": "order",
+    "kind": "order",
+    "alt": "Four steps. October: short form, booking counted on Meta, name tag saved with each booking. November: Meta asks for bookings.",
+    "steps": [["Short form, one last page", "October"], ["Meta counts that last page", "October"], ["Name tag saved with each booking", "October"], ["Meta asks for bookings", "November"]]
+   }
+  },
+  {"p": "Each step needs the one before it. Until Meta counts a booking, we cannot ask it for bookings or compare it with Google."},
+  {"h2": "What we will test"},
+  {"p": "An A/B test shows two versions to similar people at the same time. Each side needs about 100 bookings, which takes two to three weeks on the website. All six tests are in the audit."},
+  {
+   "table": {
+    "widths": [33, 25, 29, 13],
+    "header": ["What we want to know", "Version A", "Version B", "When"],
+    "rows": [
+     ["Does Search work better on its own?", "Google picks the searches", "Our own words, free songs left out", "October"],
+     ["Does the fee on the page help?", "Page without the fee", "Page with the fee", "November"],
+     ["What should Meta look for?", "Opened forms", "Booked classes", "From November"],
+     ["Whom should the ad show?", "A child", "A teacher", "November"]
+    ]
+   }
+  },
+  {"h1": "The three months"},
+  {"p": "These are directions, not fixed dates. A month starts when the one before it has done its work."},
+  {
+   "fig": {
+    "name": "road",
+    "kind": "road",
+    "alt": "October, repair. We go on when bookings are back at 150 a week. November, test. We go on when we know which film and which page win. December, grow.",
+    "months": [["October", "Repair"], ["November", "Test"], ["December", "Grow what works"]],
+    "gates": ["We go on when bookings are back at 150 a week", "We go on when we know which film and which page win"]
+   }
+  },
+  {
+   "table": {
+    "size": "small",
+    "widths": [15, 29, 28, 28],
+    "header": ["", "October", "November", "December"],
+    "rows": [
+     ["Website", "Short form. One last page after a booking", "A page for each town, with teacher and fee", "The better page stays"],
+     ["Counting", "Name tags on every link. Meta and GA4 count the same booking", "Every booking shows its ad", "One report a month on bookings and paid classes"],
+     ["Google", "Search in the two states. Performance Max only for the test in Jaipur", "More search words for Kota and Indore", "More money in the evening hours"],
+     ["Meta", "Two films stay. The click campaign stops", "Half the money asks for bookings. The new films start", "The teacher reminds people who opened the form"]
+    ]
+   }
+  },
+  {"h1": "A name tag on every link"},
+  {"p": "Today nobody can say which ad brought a pupil. A name tag at the end of the link, called a UTM, tells us. On Google it is written in two ways, and on Meta one of eight ads has it."},
+  {
+   "fig": {
+    "name": "link",
+    "kind": "link",
+    "alt": "How one name tag reads: raj, parent, booking, search, oct26. Place, who it speaks to, what it asks for, kind of ad, month.",
+    "title": "How one name tag reads",
+    "start": "raagbox.example/music-classes-jaipur?utm_source=google&utm_medium=cpc&utm_campaign=",
+    "words": [["raj", "Place"], ["parent", "Who it speaks to"], ["booking", "What it asks for"], ["search", "Kind of ad"], ["oct26", "Month"]],
+    "means": "In plain words: a Google Search ad for parents in Rajasthan that asks for a booking, October 2026."
+   }
+  },
+  {"h1": "What we need from you"},
+  {
+   "bullets": [
+    "**A web developer in October** for the short form and the last page.",
+    "**The number of paid classes every month,** so that we judge ads on pupils and not on bookings.",
+    "**Three children and two teachers** who agree in writing to be filmed.",
+    "**The fee for each town,** as it may be shown in the ads.",
+    "**Edit access** to Google Ads and Meta for our team."
+   ]
+  }
+ ]
+}

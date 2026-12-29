@@ -1,0 +1,8 @@
+{
+  "name": "ads-audit",
+  "version": "1.0.1",
+  "description": "Audits a brand's Google and Meta ads from whatever access there is, explains the findings in the chat, and makes an audit spreadsheet and a short plan of action in Word. Never changes anything in an ad account.",
+  "author": { "name": "ads-audit contributors" },
+  "license": "MIT",
+  "keywords": ["ads audit", "google ads", "meta ads", "facebook ads", "instagram ads", "ga4", "tag manager", "paid media", "marketing"]
+}

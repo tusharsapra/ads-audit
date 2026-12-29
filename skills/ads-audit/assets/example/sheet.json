@@ -1,0 +1,1219 @@
+{
+ "names": {
+  "Cross-network": "Performance Max, all places",
+  "Google Display Network": "Display, ads in apps and on websites",
+  "Audience Network native, banner and interstitial": "Audience Network, ads inside other apps",
+  "Search partners": "Search partner websites",
+  "Maharashtra (state)": "Maharashtra"
+ },
+ "colours": {},
+ "tabs": [
+  {
+   "tab": "Summary",
+   "title": "Ads audit 2026: Google, Meta, GA4 and Tag Manager",
+   "question": "What do the accounts tell us, in one page?",
+   "insight": "Google Search brings the bookings. On 17 August the booking form got one more page, and bookings fell from about 157 a week to about 71 while the ads cost about the same. 35% of the money went outside Rajasthan and Madhya Pradesh and brought 6% of the bookings.",
+   "look": "Write this tab last. The insight is the whole story in one or two sentences: what brings the result, what broke, what it cost.",
+   "tables": [
+    {
+     "title": "The numbers",
+     "totals": [
+      {"name": "Spend on Google Ads", "metric": "spend", "from": "google_daily"},
+      {"name": "Spend on Meta Ads", "metric": "spend", "from": "meta_daily"},
+      {"name": "Spend on both", "metric": "spend", "from": ["google_daily", "meta_daily"]},
+      {"name": "{Results}, as Google Ads counts them", "metric": "results", "from": "google_daily"},
+      {"name": "{Results}, as Meta counts them", "metric": "results", "from": "meta_daily"},
+      {"name": "{Results} from every source, counted by GA4", "metric": "results", "from": "ga4_sources"}
+     ],
+     "note": ""
+    },
+    {
+     "title": "Short answers",
+     "columns": [{"head": "Question", "w": 40}, {"head": "Short answer", "w": 78}, {"head": "Tab to open", "w": 28}],
+     "rows": [
+      ["1. Which platform is working?", "Google. A booking costs ₹257 there and ₹676 on Meta", "Platforms"],
+      ["2. Which inventory is working?", "Google Search. On Meta, the Instagram and Facebook feeds", "Inventory"],
+      ["3. What was working?", "Search for classes, the film \"First song at 6\", parents, evenings", "What worked"],
+      ["4. What was not working?", "Performance Max, YouTube, ads that ask for clicks, the 50% offer", "What did not work"],
+      ["5. What does Google Ads show?", "The same clicks as before, but fewer people finish the form since 17 August", "Google top campaign"],
+      ["6. What does Meta show?", "Two ads for parents give 86% of the opened forms with 39% of the money", "Meta creatives"],
+      ["7. What do GA4 and Tag Manager show?", "Where people leave the form, and that Meta counts the wrong moment", "Steps to the booking, Tracking"],
+      ["8. What are the gaps?", "Eight, from the form to the name tags on links", "Gaps"],
+      ["9. What should we do?", "Shorten the form and count bookings first. Then move money to Search and to parents", "Recommendations"],
+      ["10. What should we test?", "Six tests, one after the other", "A-B tests"]
+     ],
+     "answer": 1
+    }
+   ]
+  },
+  {
+   "tab": "Platforms",
+   "title": "Google and Meta side by side",
+   "question": "Which platform is working?",
+   "insight": "Google brought 1,067 bookings at ₹257 each and Meta 282 at ₹676 each. Of 100 visits from Google about 3 ended in a booking, and from Meta about 1.",
+   "look": "Same dates and one neutral count for both. With GA4, judge on GA4. Without it, say what each platform counts and ask the client for real bookings by source. Say how many have no ad name at all.",
+   "tables": [
+    {
+     "title": "Last three months",
+     "from": ["google_daily", "meta_daily"],
+     "by": "ad_platform",
+     "columns": [
+      "spend",
+      "share",
+      "clicks",
+      "cpc",
+      {"metric": "sessions", "from": "ga4_sources", "head": "Visits, counted by GA4", "where": {}},
+      {"metric": "results", "from": "ga4_sources", "head": "{Results}, counted by GA4", "where": {}},
+      "cost_per_result",
+      "per_visit"
+     ],
+     "note": "Visits and {results} are counted by GA4, one rule for both platforms.",
+     "charts": [{"kind": "bar", "title": "Share of spend", "series": "share"}, {"kind": "bar", "title": "{Results}, counted by GA4", "series": "results"}]
+    },
+    {
+     "title": "Whole of 2026",
+     "from": ["google_daily", "meta_daily"],
+     "by": "ad_platform",
+     "dates": "year",
+     "columns": [
+      "spend",
+      "share",
+      {"count": "first", "head": "First ad"},
+      {"count": "days"},
+      {"head": "What took the most money", "w": 60, "text": {"Google Ads": "Search_MusicClasses, ₹2,74,256", "Meta Ads": "Trial_Leads, which asks people to open the form"}}
+     ]
+    }
+   ]
+  },
+  {
+   "tab": "2026 by month",
+   "title": "The year month by month",
+   "question": "How did 2026 go?",
+   "insight": "Google started in April and Meta in June. Google counted 507 bookings in July and 202 in September. Meta's number fell much less, from 758 to 633, because it counts a form that is opened and not a class that is booked.",
+   "look": "When did each platform start and stop, and when did counting start? A month before counting began cannot be compared.",
+   "tables": [
+    {
+     "title": "",
+     "from": ["google_daily", "meta_daily"],
+     "by": "month",
+     "dates": "year",
+     "columns": [
+      {"metric": "spend", "split": "ad_platform", "order": ["Google Ads", "Meta Ads"], "add": "Both"},
+      {"metric": "results", "from": "google_daily", "head": "{Results}, as Google counts", "where": {}},
+      {"metric": "results", "from": "meta_daily", "head": "{Results}, as Meta counts", "where": {}},
+      {
+       "head": "What was going on",
+       "w": 56,
+       "text": {
+        "Apr 2026": "The two Search campaigns start",
+        "May 2026": "",
+        "Jun 2026": "Meta starts",
+        "Jul 2026": "Performance Max and YouTube start",
+        "Aug 2026": "The booking form gets one more page on 17 August",
+        "Sep 2026": "More search words for Kota on 14 September"
+       }
+      }
+     ],
+     "charts": [
+      {"kind": "stack", "title": "Ad spend by month", "series": ["Google Ads", "Meta Ads"], "labels": false},
+      {"kind": "bar", "title": "{Results} by month", "series": ["Bookings, as Google counts", "Opened forms, as Meta counts"]}
+     ]
+    }
+   ]
+  },
+  {
+   "tab": "Week by week",
+   "title": "The last three months week by week",
+   "question": "What happened, and what changed it?",
+   "insight": "Bookings held at about 157 a week until 16 August and at about 71 a week after it. The spend stayed about the same and people still clicked, so the change is on the website.",
+   "look": "Put the change history beside the weeks. Which change came right before a rise or a fall? Check season, sales and stock before you name a cause.",
+   "tables": [
+    {
+     "title": "",
+     "from": ["google_daily", "meta_daily"],
+     "by": "week",
+     "columns": [
+      {"metric": "spend", "split": "ad_platform", "order": ["Google Ads", "Meta Ads"], "add": "Both"},
+      {"metric": "events", "from": "ga4_daily", "where": {"event": "trial_booked"}, "head": "{Results}, counted by GA4"},
+      {"metric": "results", "from": "google_daily", "head": "{Results}, as Google counts", "where": {}},
+      {"metric": "results", "from": "meta_daily", "head": "{Results}, as Meta counts", "where": {}},
+      {
+       "head": "What happened",
+       "w": 70,
+       "text": {
+        "29 Jun": "Meta's click campaign starts on 1 July",
+        "6 Jul": "Performance Max starts",
+        "13 Jul": "YouTube starts. One Meta ad set opens to all of India",
+        "20 Jul": "",
+        "27 Jul": "",
+        "3 Aug": "",
+        "10 Aug": "YouTube stops on 16 August",
+        "17 Aug": "The form gets one more page. Google's ads open a new page",
+        "24 Aug": "",
+        "31 Aug": "A Teacher's Day post gets money for likes",
+        "7 Sep": "",
+        "14 Sep": "12 more search words for Kota",
+        "21 Sep": ""
+       }
+      }
+     ],
+     "charts": [
+      {"kind": "line", "title": "{Results} per week", "series": ["{Results}, counted by GA4"], "marks": [0, 3, 7, 12]},
+      {"kind": "stack", "title": "Ad spend per week", "series": ["Google Ads", "Meta Ads"], "labels": false, "rows": 14}
+     ]
+    },
+    {
+     "title": "The main changes, in date order",
+     "columns": [{"head": "Date", "w": 13}, {"head": "Platform", "w": 14}, {"head": "What was changed", "w": 66}, {"head": "What followed", "w": 62}],
+     "rows": [
+      ["1 Jul 2026", "Meta", "Traffic_Website starts with ₹600 a day. It asks for page visits", "23,264 page opens and no booking"],
+      ["6 Jul 2026", "Google", "Performance Max starts with ₹1,100 a day, open to all of India", "118 bookings in twelve weeks, at ₹800 each"],
+      ["13 Jul 2026", "Meta", "The ad set Broad_India opens from Rajasthan to all of India", "22% of the campaign's money went outside the two states"],
+      ["17 Aug 2026", "Website", "The booking form gets a page that asks for the school and a parent's number", "1,269 people saw it and 550 went on"],
+      ["17 Aug 2026", "Google", "The Search ads open the page about classes in Jaipur", "This page brings 3.1 bookings from 100 visits, more than any other page"],
+      ["14 Sep 2026", "Google", "Search_MusicClasses gets 12 more search words for Kota", "The number of bookings stayed the same"]
+     ]
+    }
+   ]
+  },
+  {
+   "tab": "Inventory",
+   "title": "Where the ads were shown",
+   "question": "Which inventory is working?",
+   "insight": "Google Search brought 986 of Google's 1,135 bookings at ₹145 each. Performance Max took about a third of the money and gave 118. On Meta, Audience Network sold 32,007 cheap clicks and not one opened form.",
+   "look": "Which places give the real result at a fair cost, and which only give cheap clicks? Check clicks against page opens before you praise a cheap place.",
+   "tables": [
+    {
+     "title": "Google",
+     "from": "google_networks",
+     "by": "network",
+     "columns": ["spend", "share", "clicks", "cpc", "results", "cost_per_result"],
+     "charts": [{"kind": "hbar", "title": "Spend by place", "series": "spend"}, {"kind": "hbar", "title": "{Results} by place", "series": "results"}],
+     "top": 8
+    },
+    {
+     "title": "Google: inside Performance Max and Demand Gen",
+     "from": "google_channels",
+     "by": "channel",
+     "columns": ["spend", "share", "clicks", "cpc", "results", "cost_per_result"],
+     "top": 8
+    },
+    {
+     "title": "Meta",
+     "from": "meta_placements",
+     "by": "place",
+     "columns": ["spend", "share", "clicks", "cpc", "page_opens", "cost_per_page_open", "results", "cost_per_result"],
+     "charts": [{"kind": "hbar", "title": "Spend by place", "series": "spend"}, {"kind": "hbar", "title": "{Results} by place", "series": "results"}],
+     "top": 8
+    }
+   ]
+  },
+  {
+   "tab": "Ad goals",
+   "title": "What the ads were asked to bring",
+   "question": "How was the money split by goal?",
+   "insight": "Of every ₹100, ₹54 asked for bookings. The rest asked for opened forms, page visits, video views and likes, and that is what it got.",
+   "look": "The platform finds people who do what the ad set asks for. Is the goal the real result, or only a click? Correct the groups first: they are guessed from each campaign's type and objective.",
+   "tables": [
+    {
+     "title": "",
+     "from": ["google_daily", "meta_daily"],
+     "by": "campaign",
+     "head": "Goal",
+     "groups": {
+      "Bookings": ["Search_MusicClasses", "Search_Brand", "PMax_TrialClass"],
+      "Opened forms": ["Trial_Leads"],
+      "Page visits": ["Traffic_Website"],
+      "Video views": ["YT_Awareness"],
+      "Likes and comments": ["Post: Teacher's Day concert", "Instagram post: Riyaz at 6 am"]
+     },
+     "columns": [
+      {
+       "head": "What it means",
+       "w": 44,
+       "text": {
+        "Bookings": "Google looks for people who finish the booking",
+        "Opened forms": "Meta looks for people who open the form",
+        "Page visits": "Meta looks for people who tap and let the page load",
+        "Video views": "Google looks for people who watch",
+        "Likes and comments": "Meta looks for people who like posts"
+       }
+      },
+      {"metric": "spend", "split": "ad_platform", "order": ["Google Ads", "Meta Ads"], "add": "Both"},
+      "share",
+      {
+       "head": "What came of it",
+       "w": 50,
+       "text": {
+        "Bookings": "1,067 bookings, counted by GA4",
+        "Opened forms": "2,171 opened forms, 282 bookings",
+        "Page visits": "23,264 page opens, no booking",
+        "Video views": "No booking",
+        "Likes and comments": "No booking"
+       }
+      }
+     ],
+     "charts": [{"kind": "hstack", "title": "Ad spend by goal", "series": ["Google Ads", "Meta Ads"], "labels": false}]
+    }
+   ]
+  },
+  {
+   "tab": "Core markets",
+   "title": "Rajasthan and Madhya Pradesh",
+   "question": "Did the money and the bookings stay in the core markets?",
+   "insight": "Rajasthan and Madhya Pradesh got 65% of the money and gave 94% of the bookings. The other places got 35% of the money and gave 6%.",
+   "look": "How much was spent outside, and what came of it? A small share outside is normal. Google often does not know the region, so check how much has no name.",
+   "tables": [
+    {
+     "title": "",
+     "from": ["google_regions", "meta_regions"],
+     "by": "region",
+     "groups": {"Rajasthan": ["Rajasthan"], "Madhya Pradesh": ["Madhya Pradesh"]},
+     "other": "Other places",
+     "columns": [
+      {"metric": "spend", "split": "ad_platform", "order": ["Google Ads", "Meta Ads"], "add": "Both"},
+      "share",
+      {"metric": "results", "from": "ga4_regions", "where": {}, "head": "All {results}, counted by GA4"},
+      "results_share"
+     ],
+     "note": "These are all {results} in GA4, from ads and from everywhere else.",
+     "charts": [{"kind": "bar", "title": "Share of spend and share of {results}", "series": ["share", "results_share"]}]
+    }
+   ]
+  },
+  {
+   "tab": "Parents and everyone else",
+   "title": "Parents and everyone else",
+   "question": "How much of the money reaches parents?",
+   "insight": "Parents got 35% of the money and answered far better. On Google they made 641 of 1,017 bookings at ₹96 each, against ₹308 for everyone else. Some learners are adults, so parents get more and the rest stays.",
+   "look": "Who saw the ad is not always who the product is for, because a family member may act for them. Give this group priority without building the whole plan around it.",
+   "tables": [
+    {
+     "title": "Who saw the ads",
+     "from": ["google_age", "meta_age_gender"],
+     "by": "campaign",
+     "columns": [
+      {"field": "ad_platform", "head": "Platform", "w": 14},
+      {"metric": "spend", "split": "priority", "order": ["Parents", "Everyone else"], "add": "Both"},
+      {"head": "Share that reached parents", "fmt": "pct", "ratio": ["Parents", "Both"]}
+     ],
+     "sort": "Parents",
+     "top": 12,
+     "charts": [{"kind": "hbar", "title": "Share of the money that reached parents", "series": ["Share that reached parents"]}],
+     "note": "We count people of 35 to 54 as parents. Money shown to people whose age the platform does not know is left out."
+    },
+    {"title": "Google: {results} by who saw the ad", "from": "google_age", "by": "priority", "columns": ["spend", "share", "clicks", "results", "cost_per_result", "result_rate"]},
+    {"title": "Meta: {results} by who saw the ad", "from": "meta_age_gender", "by": "priority", "columns": ["spend", "share", "clicks", "results", "cost_per_result", "result_rate"]}
+   ]
+  },
+  {
+   "tab": "What worked",
+   "title": "What worked",
+   "question": "What should stay and grow?",
+   "insight": "Search and the evening hours bring bookings at the lowest cost, and the two ads for parents bring opened forms at the lowest cost. All of them can take more money.",
+   "look": "Include what the account did right, big or small. Each line needs a number and a way to use it from now on.",
+   "tables": [
+    {
+     "title": "",
+     "columns": [{"head": "What", "w": 40}, {"head": "Platform", "w": 14}, {"head": "What we saw", "w": 58}, {"head": "How we will use it", "w": 50}],
+     "rows": [
+      ["Search for music classes", "Google", "560 bookings. ₹159 to ₹198 each until 16 August", "Keep it running and give it the first new money"],
+      ["The page about classes in Jaipur", "Website", "3.1 bookings from 100 visits, against 1.2 on the home page", "Write the same page for Kota and Indore"],
+      ["The film \"First song at 6\"", "Meta", "1,546 opened forms at ₹35 each, and it is still fresh", "Film three more children in the same way"],
+      ["The teacher says hello", "Meta", "Parents clicked twice as often as others", "One short film for each teacher"],
+      ["Parents of 35 to 54", "Google", "641 of 1,017 bookings at ₹96 each", "Ads and a page of their own"],
+      ["Evenings from 6 to 9", "Google", "352 bookings at ₹156 each, against ₹242 on average", "Move the money from the night to the evening"]
+     ]
+    }
+   ]
+  },
+  {
+   "tab": "What did not work",
+   "title": "What did not work",
+   "question": "Where did the money bring little?",
+   "insight": "₹1,71,893 went to Performance Max, YouTube and ads that ask for clicks. It brought 118 bookings, all from Performance Max.",
+   "look": "Spend without the real result, creatives that cost and gave nothing, tests that were stopped too early. Say what happened, never who did it.",
+   "tables": [
+    {
+     "title": "",
+     "columns": [{"head": "What", "w": 40}, {"head": "Platform", "w": 14}, {"head": "What we saw", "w": 58}, {"head": "What to do", "w": 50}],
+     "rows": [
+      ["Performance Max in all of India", "Google", "₹94,437 for 118 bookings. 60% of the money went outside the two states", "Keep it only in Jaipur, for one test against Search"],
+      ["YouTube views", "Google", "₹24,560 and no booking. It ran on a cartoon channel and a rhymes app", "Leave it off until the form is short again"],
+      ["Ads that ask for clicks", "Meta", "₹52,896 for 23,264 page opens and no booking", "Stop them. Ask for bookings"],
+      ["Festival offer 50%", "Meta", "₹181 for an opened form. Fewer people click on it every week", "Replace it with the free first class"],
+      ["Money for likes", "Meta", "₹10,453 on two posts, no booking", "Post them without money"]
+     ]
+    }
+   ]
+  },
+  {
+   "tab": "Running today",
+   "title": "What is running today",
+   "question": "What would we change?",
+   "insight": "Three of the five campaigns that run today ask for the wrong thing or show in the wrong place: Performance Max, Trial_Leads and Traffic_Website.",
+   "look": "Is the goal the real result? Is the place, the audience and the page right? Is the budget enough for about 50 results a week, or split too thin?",
+   "tables": [
+    {
+     "title": "",
+     "columns": [
+      {"head": "Campaign", "w": 34},
+      {"head": "Platform", "w": 13},
+      {"head": "What it asks for", "w": 27},
+      {"head": "Budget a day", "w": 12, "fmt": "money"},
+      {"head": "Who can see it", "w": 30},
+      {"head": "Places", "w": 26},
+      {"head": "What we would change", "w": 46}
+     ],
+     "rows": [
+      ["Search_MusicClasses", "Google Ads", "Search", 1500, "Jaipur, Kota, Indore", "Google Search and partner websites", "Leave out partner websites. Add words for Kota and Indore"],
+      ["Search_Brand", "Google Ads", "Search", 180, "Jaipur, Kota, Indore", "Google Search", "Nothing. It protects our own name"],
+      ["PMax_TrialClass", "Google Ads", "Performance Max", 1100, "All of India", "Google picks", "Keep it only in Jaipur, for one test"],
+      ["Trial_Leads", "Meta Ads", "Leads", 1400, "Rajasthan, and all of India", "Facebook and Instagram", "Ask for bookings. Close the India ad set"],
+      ["Traffic_Website", "Meta Ads", "Link clicks or page opens", 600, "All of India, 18 to 65", "All, with Audience Network", "Stop it"]
+     ]
+    }
+   ]
+  },
+  {
+   "tab": "Google campaigns",
+   "title": "Google Ads campaigns",
+   "question": "What did each campaign bring?",
+   "insight": "The two Search campaigns brought 1,017 of Google's 1,135 bookings. A booking from Performance Max cost ₹800, against ₹249 from Search_MusicClasses, and YouTube brought none.",
+   "look": "Compare campaigns only when they count the same thing. Look at names, structure, goals (account default or own), bidding, and campaigns that ended in these three months.",
+   "tables": [
+    {
+     "title": "Last three months",
+     "from": "google_daily",
+     "by": "campaign",
+     "columns": [
+      {"field": "campaign_type", "head": "Type", "w": 19, "from": "google_campaigns", "dates": "year"},
+      {"field": "status", "head": "Status", "w": 11, "from": "google_campaigns", "dates": "year"},
+      "spend",
+      "share",
+      "clicks",
+      "cpc",
+      "results",
+      "cost_per_result",
+      {
+       "head": "What is counted",
+       "w": 24,
+       "text": {"Search_MusicClasses": "Trial class booked", "PMax_TrialClass": "Trial class booked", "YT_Awareness": "Trial class booked", "Search_Brand": "Trial class booked"}
+      },
+      {"metric": "spend", "from": "google_daily", "dates": "year", "head": "Spend, whole of 2026"}
+     ],
+     "charts": [{"kind": "hbar", "title": "Spend by campaign", "series": "spend"}, {"kind": "hbar", "title": "{Results} by campaign", "series": "results"}],
+     "top": 12
+    },
+    {
+     "title": "How each one was set up",
+     "columns": [{"head": "Campaign", "w": 34}, {"head": "Goal", "w": 28}, {"head": "Places", "w": 26}, {"head": "Who could see it", "w": 40}, {"head": "Where the click went", "w": 40}],
+     "rows": [
+      ["Search_MusicClasses", "Bookings, account default", "Search and partner websites", "Jaipur, Kota, Indore", "/trial-class, since 17 August /music-classes-jaipur"],
+      ["PMax_TrialClass", "Bookings, account default", "All Google places", "All of India", "Home page and /trial-class"],
+      ["YT_Awareness", "Views", "YouTube", "All of India", "Home page"],
+      ["Search_Brand", "Bookings, account default", "Search and partner websites", "Jaipur, Kota, Indore", "Home page and /music-classes-jaipur"]
+     ]
+    }
+   ]
+  },
+  {
+   "tab": "Google top campaign",
+   "title": "Search_MusicClasses, week by week",
+   "question": "What made the best campaign better or worse?",
+   "insight": "A booking from this campaign cost ₹159 to ₹198 until 16 August and ₹406 to ₹468 after it. The clicks stayed about the same, so people still came and fewer of them finished.",
+   "look": "Match each turn with the change history: budget, goal, link, bid, audience.",
+   "tables": [
+    {
+     "title": "",
+     "from": "google_daily",
+     "by": "week",
+     "where": {"campaign": "Search_MusicClasses"},
+     "columns": [
+      "spend",
+      "clicks",
+      "results",
+      "cost_per_result",
+      {
+       "head": "What was happening",
+       "w": 62,
+       "text": {
+        "29 Jun": "",
+        "6 Jul": "",
+        "13 Jul": "",
+        "20 Jul": "",
+        "27 Jul": "",
+        "3 Aug": "",
+        "10 Aug": "",
+        "17 Aug": "New page behind the ads, and one more page in the form",
+        "24 Aug": "",
+        "31 Aug": "",
+        "7 Sep": "",
+        "14 Sep": "",
+        "21 Sep": ""
+       }
+      }
+     ],
+     "charts": [{"kind": "line", "title": "{Results} per week", "series": "results"}, {"kind": "line", "title": "Cost per {result}", "series": "cost_per_result"}]
+    }
+   ]
+  },
+  {
+   "tab": "Google Search",
+   "title": "Google Search",
+   "question": "Are we there when people search?",
+   "insight": "Searches for a class in a town and for a child bring most bookings. ₹29,494 went to people who look for free songs, ringtones and free lessons, and they made 5 bookings.",
+   "look": "Sort the searches into themes: brand, competitor, category, problem, place, and words that never fit. Fill the themes into \"match\", then judge money by theme. Is there a Search campaign, or does Performance Max pick the searches?",
+   "tables": [
+    {
+     "title": "Kinds of search",
+     "from": "google_terms",
+     "by": "term",
+     "columns": ["spend", "share", "clicks", "cpc", "results", "cost_per_result"],
+     "charts": [{"kind": "hbar", "title": "Spend by kind of search", "series": "spend"}, {"kind": "hbar", "title": "{Results} by kind of search", "series": "results"}],
+     "match": {
+      "Our own name": ["raagbox"],
+      "Free songs, ringtones, free lessons": ["free ", "ringtone", "karaoke"],
+      "Classes for a child": ["for kids"],
+      "Classes in a town": ["near me", "jaipur", "kota", "indore"],
+      "Fee and admission": ["fee", "admission"],
+      "Learning at home": ["at home", "piano app", "chords"]
+     },
+     "other": "Others",
+     "head": "Kind of search"
+    },
+    {"title": "Searches with the most spend", "from": "google_terms", "by": "term", "columns": ["spend", "clicks", "cpc", "results", "cost_per_result"], "top": 15, "rest": false},
+    {
+     "title": "Keywords",
+     "from": "google_keywords",
+     "by": "keyword",
+     "columns": [{"field": "match_type"}, "spend", "share", "clicks", "cpc", "results", "cost_per_result", "quality"],
+     "top": 15
+    },
+    {
+     "title": "Who else is seen in these searches",
+     "from": "google_auction",
+     "by": "domain",
+     "columns": ["impression_share"],
+     "sort": "impression_share",
+     "top": 8,
+     "rest": false,
+     "total": ""
+    },
+    {
+     "title": "Word groups for the next Search campaign",
+     "columns": [{"head": "Group", "w": 26}, {"head": "Example searches", "w": 48}, {"head": "Who is likely searching", "w": 40}, {"head": "What the ad should say", "w": 48}],
+     "rows": [
+      ["Classes in a town", "music classes in kota, guitar classes near me", "A parent or an adult learner", "Teachers in your town. First class free"],
+      ["Classes for a child", "keyboard class for kids, singing classes for 8 year old", "A parent", "A first song in the first weeks"],
+      ["Fee", "music classes fee, guitar class fees jaipur", "A parent who compares", "The fee, written in the ad"],
+      ["Words we leave out", "free song, ringtone, karaoke, chords, app", "Someone who wants to listen, not to learn", "No ad"]
+     ]
+    }
+   ]
+  },
+  {
+   "tab": "Google age and income",
+   "title": "Age, income and gender on Google",
+   "question": "Who could see the ads, and who answered?",
+   "insight": "People of 35 to 54 made 641 of 1,017 bookings with 34% of the money. People of 18 to 24 took 24% of it and made 91.",
+   "look": "Was a group shut out that the client needs, such as parents or lower incomes? Say which campaign types this report leaves out.",
+   "tables": [
+    {
+     "title": "By age",
+     "from": "google_age",
+     "by": "age",
+     "columns": ["spend", "share", "clicks", "cpc", "results", "cost_per_result"],
+     "charts": [{"kind": "bar", "title": "Spend by age", "series": "spend"}, {"kind": "bar", "title": "{Results} by age", "series": "results"}],
+     "note": "Search and YouTube only. Google gives no ages for Performance Max."
+    },
+    {"title": "By income", "from": "google_income", "by": "income", "columns": ["spend", "share", "clicks", "cpc", "results", "cost_per_result"]},
+    {"title": "By gender", "from": "google_gender", "by": "gender", "columns": ["spend", "share", "clicks", "cpc", "results", "cost_per_result"]}
+   ]
+  },
+  {
+   "tab": "Google day and time",
+   "title": "Day and time on Google",
+   "question": "When do people answer?",
+   "insight": "A booking costs ₹156 between 6 and 9 in the evening and ₹1,831 between midnight and 6. The day of the week makes little difference.",
+   "look": "Is the money spent at the hours when people answer? About 100 results are needed before one hour can be called better than another.",
+   "tables": [
+    {
+     "title": "By time of day",
+     "from": "google_hour",
+     "by": "hour",
+     "columns": ["spend", "share", "clicks", "cpc", "results", "cost_per_result"],
+     "charts": [{"kind": "bar", "title": "Spend by time of day", "series": "spend"}, {"kind": "bar", "title": "{Results} by time of day", "series": "results"}],
+     "groups": {
+      "Midnight to 6 am": ["0", "1", "2", "3", "4", "5"],
+      "6 am to 10 am": ["6", "7", "8", "9"],
+      "10 am to 2 pm": ["10", "11", "12", "13"],
+      "2 pm to 6 pm": ["14", "15", "16", "17"],
+      "6 pm to 9 pm": ["18", "19", "20"],
+      "9 pm to midnight": ["21", "22", "23"]
+     }
+    },
+    {
+     "title": "By day of the week",
+     "from": "google_daily",
+     "by": "weekday",
+     "columns": ["spend", "share", "clicks", "cpc", "results", "cost_per_result"],
+     "charts": [{"kind": "bar", "title": "Spend by day", "series": "spend"}, {"kind": "bar", "title": "{Results} by day", "series": "results"}]
+    }
+   ]
+  },
+  {
+   "tab": "Google locations",
+   "title": "States and cities that saw the Google ads",
+   "question": "Did the money stay in the core markets?",
+   "insight": "Performance Max spent 60% of its money outside Rajasthan and Madhya Pradesh. The Search campaigns spent 22% outside, although only Jaipur, Kota and Indore were chosen.",
+   "look": "Read the location setting too: people IN the place, or people who only show interest in it.",
+   "tables": [
+    {
+     "title": "Spend by place",
+     "from": "google_regions",
+     "by": "campaign",
+     "columns": [
+      {
+       "metric": "spend",
+       "split": "region",
+       "groups": {"Rajasthan": ["Rajasthan"], "Madhya Pradesh": ["Madhya Pradesh"]},
+       "other": "Other places",
+       "order": ["Rajasthan", "Madhya Pradesh", "Other places"],
+       "add": "Total spend"
+      },
+      {"head": "Outside the core markets", "fmt": "pct", "ratio": ["Other places", "Total spend"]}
+     ],
+     "sort": "Total spend",
+     "top": 12,
+     "charts": [{"kind": "hbar", "title": "Share of the money outside the core markets", "series": ["Outside the core markets"]}]
+    },
+    {"title": "Places with the most spend", "from": "google_regions", "by": "region", "columns": ["spend", "share", "clicks", "cpc", "results", "cost_per_result"], "top": 12},
+    {"title": "Cities with the most spend", "from": "google_cities", "by": "city", "columns": ["spend", "share", "clicks", "cpc", "results", "cost_per_result"], "top": 12}
+   ]
+  },
+  {
+   "tab": "Google placements",
+   "title": "Apps, websites and channels that showed the ads",
+   "question": "Which ones brought bookings?",
+   "insight": "The YouTube ads ran on a cartoon channel, a rhymes app and a page with free songs. ₹24,560 brought no booking.",
+   "look": "Children's apps, games and tap-by-mistake apps give cheap clicks. Group them by kind before you suggest what to block.",
+   "tables": [
+    {
+     "title": "By kind of place",
+     "from": "google_placements",
+     "by": "placement_type",
+     "columns": ["spend", "share", "clicks", "cpc", "results", "cost_per_result"],
+     "charts": [{"kind": "hbar", "title": "Spend by kind of place", "series": "spend"}, {"kind": "hbar", "title": "{Results} by kind of place", "series": "results"}]
+    },
+    {
+     "title": "Apps, websites and channels with the most spend",
+     "from": "google_placements",
+     "by": "placement",
+     "columns": ["spend", "share", "clicks", "cpc", "results", "cost_per_result"],
+     "top": 15
+    },
+    {
+     "title": "Most spend with no {result}",
+     "from": "google_placements",
+     "by": "placement",
+     "columns": ["spend", "clicks", "results"],
+     "having": {"results": [0, 0]},
+     "top": 12,
+     "rest": false
+    }
+   ]
+  },
+  {
+   "tab": "Google ads",
+   "title": "What the Google ads said",
+   "question": "Did the message fit the people?",
+   "insight": "The line that names Jaipur has the lowest cost, ₹205 for a booking. \"India's No.1 music school\" and \"Limited seats. Hurry up!\" cost more than twice as much, and nobody can prove the first one.",
+   "look": "One asset can sit in many ads, so asset numbers are never added up. Whom does each line speak to? Does any line promise what the page cannot prove?",
+   "tables": [
+    {
+     "title": "Lines, pictures and videos with the most spend",
+     "from": "google_assets",
+     "by": "asset",
+     "columns": [{"field": "asset_type"}, "spend", "results", "cost_per_result"],
+     "top": 15,
+     "rest": false,
+     "total": ""
+    },
+    {
+     "title": "Ads",
+     "from": "google_ads",
+     "by": "ad",
+     "columns": [{"field": "campaign", "head": "Campaign", "w": 28}, "spend", "share", "clicks", "cpc", "results", "cost_per_result"],
+     "top": 12
+    },
+    {
+     "title": "Wording to correct",
+     "columns": [{"head": "Where", "w": 34}, {"head": "Now", "w": 62}, {"head": "Change to", "w": 62}],
+     "rows": [
+      ["Search headline", "India's No.1 music school", "Music teachers in Jaipur, Kota and Indore"],
+      ["Search description", "Limited seats. Hurry up!", "The first class is free. You see the fee before you start."]
+     ]
+    }
+   ]
+  },
+  {
+   "tab": "Meta campaigns",
+   "title": "Meta campaigns",
+   "question": "What did each campaign bring?",
+   "insight": "Trial_Leads is the only Meta campaign that led to bookings. Traffic_Website took 28% of the money for 23,264 page opens and no booking.",
+   "look": "Goals, names, structure, ad sets that compete with each other, and campaigns that ended in these three months. A result means something else in each kind of campaign.",
+   "tables": [
+    {
+     "title": "Last three months",
+     "from": "meta_daily",
+     "by": "campaign",
+     "columns": [
+      {"field": "objective", "head": "What it asked for", "w": 29, "from": "meta_campaigns", "dates": "year"},
+      {"field": "status", "head": "Status", "w": 11, "from": "meta_campaigns", "dates": "year"},
+      "spend",
+      "share",
+      "clicks",
+      "cpc",
+      "page_opens",
+      "cost_per_page_open",
+      "results",
+      "cost_per_result"
+     ],
+     "charts": [{"kind": "hbar", "title": "Spend by campaign", "series": "spend"}, {"kind": "hbar", "title": "{Results} by campaign", "series": "results"}],
+     "top": 14
+    }
+   ]
+  },
+  {
+   "tab": "Meta placements",
+   "title": "Where Meta showed the ads",
+   "question": "Which places bring a real page visit?",
+   "insight": "",
+   "look": "Many clicks and few page opens mean taps by mistake. Audience Network often looks cheap for that reason.",
+   "tables": [
+    {
+     "title": "",
+     "from": "meta_placements",
+     "by": "place",
+     "columns": ["spend", "share", "clicks", "cpc", "page_opens", "cost_per_page_open", "results", "cost_per_result"],
+     "charts": [{"kind": "hbar", "title": "Spend by place", "series": "spend"}, {"kind": "hbar", "title": "{Results} by place", "series": "results"}],
+     "top": 10
+    }
+   ]
+  },
+  {
+   "tab": "Meta creatives",
+   "title": "Pictures and videos on Meta",
+   "question": "Which ideas took the money, and what came of it?",
+   "insight": "The film of a six-year-old's first song gave 1,546 of the 2,171 opened forms with 28% of the money. An opened form from the 50% offer cost five times as much.",
+   "look": "Look at every ad with real spend before you write. Judge the idea and not the file: the same idea in two sizes is one idea. Which ones took money and gave nothing?",
+   "tables": [
+    {
+     "title": "",
+     "from": "meta_daily",
+     "by": "ad",
+     "top": 12,
+     "columns": [
+      {
+       "head": "What it shows",
+       "w": 34,
+       "text": {
+        "First song at 6": "A girl of six plays her first song",
+        "Reel: riyaz tips": "Practice tips, a hand on a tabla",
+        "Festival offer 50%": "Half price, in large letters",
+        "Teacher Meera says hello": "A teacher talks to parents",
+        "Sitar close-up": "Strings of a sitar, no person",
+        "Studio tour": "Empty rooms",
+        "Post: Teacher's Day concert": "Pupils on a stage",
+        "Instagram post: Riyaz at 6 am": "Sunrise and a tanpura"
+       }
+      },
+      {
+       "head": "Format",
+       "w": 14,
+       "text": {
+        "First song at 6": "Film, 24 s",
+        "Reel: riyaz tips": "Film, 15 s",
+        "Festival offer 50%": "Picture",
+        "Teacher Meera says hello": "Film, 30 s",
+        "Sitar close-up": "Picture",
+        "Studio tour": "Film, 20 s",
+        "Post: Teacher's Day concert": "Picture",
+        "Instagram post: Riyaz at 6 am": "Picture"
+       }
+      },
+      "spend",
+      "share",
+      "impressions",
+      "clicks",
+      "ctr",
+      "cpc",
+      "results",
+      "cost_per_result"
+     ],
+     "pictures": {
+      "First song at 6": "pictures/ads/First song at 6.png",
+      "Festival offer 50%": "pictures/ads/Festival offer 50.png",
+      "Teacher Meera says hello": "pictures/ads/Teacher Meera says hello.png",
+      "Sitar close-up": "pictures/ads/Sitar close-up.png"
+     },
+     "picture_height": 72
+    }
+   ]
+  },
+  {
+   "tab": "Ads parents answer",
+   "title": "Which ads parents answer",
+   "question": "When both groups saw the same ad, did parents click more?",
+   "insight": "Parents clicked at least twice as often as others on the two ads with a child and a teacher. On the offer and on the practice tips there was hardly a difference.",
+   "look": "Above 1.0 means this group clicked more often. Look for what those ads have in common: face, words, colour, promise.",
+   "tables": [
+    {
+     "title": "Ads parents answer more often",
+     "from": "meta_age_gender",
+     "by": "ad",
+     "top": 10,
+     "rest": false,
+     "total": "",
+     "columns": [
+      "spend",
+      {"rate": ["clicks", "impressions", 100], "where": {"priority": "Parents"}, "head": "Parents: clicks per 100 views"},
+      {"rate": ["clicks", "impressions", 100], "where": {"priority": "Everyone else"}, "head": "Everyone else: clicks per 100 views"},
+      {"head": "Parents against everyone else", "fmt": "dec", "ratio": ["Parents: clicks per 100 views", "Everyone else: clicks per 100 views"]}
+     ],
+     "pictures": {
+      "First song at 6": "pictures/ads/First song at 6.png",
+      "Festival offer 50%": "pictures/ads/Festival offer 50.png",
+      "Teacher Meera says hello": "pictures/ads/Teacher Meera says hello.png",
+      "Sitar close-up": "pictures/ads/Sitar close-up.png"
+     }
+    }
+   ]
+  },
+  {
+   "tab": "Meta creative fatigue",
+   "title": "Creative fatigue",
+   "question": "Are people getting tired of the main ads?",
+   "insight": "The festival offer is worn out. Its clicks per 100 views fell from 1.16 to 0.78, and a page open now costs ₹12.72 instead of ₹8.80. The first song film is as fresh as on the first day.",
+   "look": "Fewer clicks per 100 views while the cost rises, week after week. A new audience or place can cause the same picture, so check what else changed.",
+   "tables": [
+    {
+     "title": "Ad: First song at 6",
+     "from": "meta_daily",
+     "by": "week",
+     "where": {"ad": "First song at 6"},
+     "columns": ["spend", "impressions", "clicks", "ctr", "cpc", "page_opens", "cost_per_page_open"],
+     "charts": [{"kind": "line", "title": "Clicks per 100 views", "series": "ctr"}]
+    },
+    {
+     "title": "Ad: Reel: riyaz tips",
+     "from": "meta_daily",
+     "by": "week",
+     "where": {"ad": "Reel: riyaz tips"},
+     "columns": ["spend", "impressions", "clicks", "ctr", "cpc", "page_opens", "cost_per_page_open"],
+     "charts": [{"kind": "line", "title": "Clicks per 100 views", "series": "ctr"}]
+    },
+    {
+     "title": "Ad: Festival offer 50%",
+     "from": "meta_daily",
+     "by": "week",
+     "where": {"ad": "Festival offer 50%"},
+     "columns": ["spend", "impressions", "clicks", "ctr", "cpc", "page_opens", "cost_per_page_open"],
+     "charts": [{"kind": "line", "title": "Clicks per 100 views", "series": "ctr"}]
+    }
+   ]
+  },
+  {
+   "tab": "Meta age",
+   "title": "Age on Meta",
+   "question": "Did the ads reach the people we want?",
+   "insight": "People of 35 to 54 got 34% of the money and opened 1,130 of the 2,171 forms. Below 35 an opened form costs about twice as much.",
+   "look": "Older people click more on cheap placements. Compare who clicks with who becomes a customer.",
+   "tables": [
+    {
+     "title": "By age",
+     "from": "meta_age_gender",
+     "by": "age",
+     "columns": ["spend", "share", "clicks", "cpc", "page_opens", "cost_per_page_open", "results", "cost_per_result"],
+     "charts": [{"kind": "bar", "title": "Spend by age", "series": "spend"}, {"kind": "bar", "title": "{Results} by age", "series": "results"}]
+    },
+    {"title": "By gender", "from": "meta_age_gender", "by": "gender", "columns": ["spend", "share", "clicks", "cpc", "page_opens", "cost_per_page_open", "results", "cost_per_result"]},
+    {
+     "title": "People of 45 and above, by campaign",
+     "from": "meta_age_gender",
+     "by": "campaign",
+     "columns": [
+      {"metric": "spend", "where": {"age": ["45 to 54", "55 to 64", "65 and above"]}, "head": "Spend on 45 and above"},
+      {"metric": "spend", "where": {}, "head": "Spend, all ages"},
+      {"head": "Share", "fmt": "pct", "ratio": ["Spend on 45 and above", "Spend, all ages"]}
+     ],
+     "top": 12
+    }
+   ]
+  },
+  {
+   "tab": "Meta locations",
+   "title": "States and cities that saw the Meta ads",
+   "question": "Did the money stay in the core markets?",
+   "insight": "Traffic_Website spent 72% of its money outside Rajasthan and Madhya Pradesh. The cheapest clicks come from there, and nobody there can walk into a class.",
+   "look": "Read the location setting too: people IN the place, or people who only show interest in it.",
+   "tables": [
+    {
+     "title": "Spend by place",
+     "from": "meta_regions",
+     "by": "campaign",
+     "columns": [
+      {
+       "metric": "spend",
+       "split": "region",
+       "groups": {"Rajasthan": ["Rajasthan"], "Madhya Pradesh": ["Madhya Pradesh"]},
+       "other": "Other places",
+       "order": ["Rajasthan", "Madhya Pradesh", "Other places"],
+       "add": "Total spend"
+      },
+      {"head": "Outside the core markets", "fmt": "pct", "ratio": ["Other places", "Total spend"]}
+     ],
+     "sort": "Total spend",
+     "top": 12,
+     "charts": [{"kind": "hbar", "title": "Share of the money outside the core markets", "series": ["Outside the core markets"]}]
+    },
+    {
+     "title": "Places with the most spend",
+     "from": "meta_regions",
+     "by": "region",
+     "columns": ["spend", "share", "clicks", "cpc", "page_opens", "cost_per_page_open", "results", "cost_per_result"],
+     "top": 12
+    }
+   ]
+  },
+  {
+   "tab": "Meta audiences",
+   "title": "Audiences on Meta",
+   "question": "Which audience brings the right people?",
+   "insight": "Only one audience is in use, people who visited the website in the last 30 days. The list of people who look like those who booked is too small to use.",
+   "look": "Which saved audiences are used, which are not, how large are they, and is anyone reminding past visitors? A cheap click from the wrong place is dear: work out the cost of a click from the core markets.",
+   "tables": [
+    {
+     "title": "Audiences used by ad sets",
+     "from": "meta_audiences",
+     "by": "audience",
+     "columns": ["spend", "share", "clicks", "cpc"],
+     "charts": [{"kind": "hbar", "title": "Spend by audience", "series": "spend"}, {"kind": "hbar", "title": "Clicks by audience", "series": "clicks"}],
+     "top": 10
+    },
+    {
+     "title": "Audiences in the account",
+     "columns": [{"head": "Audience", "w": 40}, {"head": "Kind", "w": 22}, {"head": "Size", "w": 20}, {"head": "Where it is used", "w": 40}, {"head": "What to do", "w": 38}],
+     "rows": [
+      ["Website visitors 30 days", "Website", "2,300 to 2,700", "Parents_Rajasthan", "Keep it, and remind them of the free class"],
+      ["Lookalike 1% of bookings", "Lookalike", "Too small", "Nowhere", "Make it again when Meta has counted 100 bookings"]
+     ]
+    }
+   ]
+  },
+  {
+   "tab": "Bookings by source",
+   "title": "Where bookings came from",
+   "question": "Which source brings bookings?",
+   "insight": "7 of 10 bookings came from Google Ads and about 2 of 10 from Meta. Only 6% have no known source, so little is hidden.",
+   "look": "How many have no ad name? They may belong to the ads too, so say so. Paid visits written in several ways are one source: check the detail table.",
+   "tables": [
+    {
+     "title": "By source",
+     "from": "ga4_sources",
+     "by": "came_from",
+     "columns": ["sessions", "visits_share", "engaged", "stayed", "results", "results_share", "per_visit"],
+     "charts": [{"kind": "hbar", "title": "Visits by source", "series": "sessions"}, {"kind": "hbar", "title": "{Results} by source", "series": "results"}]
+    },
+    {"title": "In more detail", "from": "ga4_sources", "by": "source", "columns": ["sessions", "visits_share", "engaged", "stayed", "results", "results_share", "per_visit"], "top": 12},
+    {"title": "By campaign", "from": "ga4_campaigns", "by": "campaign", "columns": ["sessions", "visits_share", "engaged", "stayed", "results", "results_share", "per_visit"], "top": 12}
+   ]
+  },
+  {
+   "tab": "Steps to the booking",
+   "title": "Steps on the way to a booking",
+   "question": "Where do people stop?",
+   "insight": "Of 1,269 people who saw the new page about school and parent, 550 went on to the phone number, which is 43 of 100. At every other step 60 or more of 100 go on.",
+   "look": "The steps are guessed from page names and sorted by size. Put them in the real order, name them in plain words, and join pages that are the same step.",
+   "tables": [
+    {
+     "title": "Since the new page, 17 August to 27 September",
+     "from": "ga4_pages",
+     "by": "page",
+     "head": "Step",
+     "groups": {
+      "1. Choose an instrument": ["/book/instrument"],
+      "2. Choose a time": ["/book/slot"],
+      "3. School and parent, new": ["/book/school-and-parent"],
+      "4. Phone number": ["/book/phone"],
+      "5. Booked": ["/book/done"]
+     },
+     "other": "",
+     "order": ["1. Choose an instrument", "2. Choose a time", "3. School and parent, new", "4. Phone number", "5. Booked"],
+     "columns": [{"metric": "people", "head": "People"}, {"head": "Kept from the step before", "fmt": "pct", "prev": "People"}],
+     "total": "",
+     "charts": [{"kind": "hbar", "title": "People at each step", "series": ["People"]}, {"kind": "hbar", "title": "Kept from the step before", "series": ["Kept from the step before"], "skip": 1}],
+     "file": "since_17_August",
+     "dates": ["2026-08-17", "2026-09-27"]
+    },
+    {
+     "title": "All three months",
+     "from": "ga4_pages",
+     "by": "page",
+     "head": "Step",
+     "groups": {"1. Choose an instrument": ["/book/instrument"], "2. Choose a time": ["/book/slot"], "3. Phone number": ["/book/phone"], "4. Booked": ["/book/done"]},
+     "other": "",
+     "order": ["1. Choose an instrument", "2. Choose a time", "3. Phone number", "4. Booked"],
+     "columns": [{"metric": "people", "head": "People"}, {"head": "Kept from the step before", "fmt": "pct", "prev": "People"}],
+     "total": "",
+     "charts": [],
+     "file": "screens.csv",
+     "dates": "focus"
+    }
+   ]
+  },
+  {
+   "tab": "Landing pages",
+   "title": "Pages the ads open",
+   "question": "Which page brings bookings, and what do the pages miss?",
+   "insight": "The page about classes in Jaipur brings 3.1 bookings from 100 visits and the home page 1.2. Still, the home page gets 47% of Google's money.",
+   "look": "Open each page on a phone. First words on the screen: what it is, for whom, where; What the page asks first: a reason before the phone number; Price: seen before the form or not; Proof: reviews, numbers, faces that are real; Local feel: language, places, people; Claims: each one can be proved, and is the same as in the ads; Buttons and pop-ups: nothing covers the form; Speed: on a slow phone; After the form: what happens next, and how soon. Stop before sending any form.",
+   "tables": [
+    {
+     "title": "Visits and {results} by first page",
+     "from": "ga4_landing",
+     "by": "landing",
+     "columns": ["sessions", "visits_share", "results", "per_visit"],
+     "top": 8,
+     "charts": [{"kind": "hbar", "title": "Visits by first page", "series": "sessions"}, {"kind": "hbar", "title": "{Results} by first page", "series": "results"}]
+    },
+    {"title": "Pages the Google ads open", "from": "google_pages", "by": "page", "columns": ["spend", "share", "clicks", "cpc", "results", "cost_per_result"], "top": 8},
+    {"title": "Pages the Meta ads open", "from": "meta_links", "by": "page", "columns": ["spend", "share", "clicks", "cpc"], "top": 8},
+    {
+     "title": "What we saw on a phone",
+     "columns": [{"head": "What", "w": 34}, {"head": "Today", "w": 62}, {"head": "What to change", "w": 60}],
+     "rows": [
+      ["First words on the screen", "\"Discover the magic of music\". No town, no age", "Music classes for children and adults in Jaipur, Kota and Indore"],
+      ["What the page asks first", "The instrument, before any reason to book", "Who wants to learn, a child or an adult"],
+      ["Price", "Not on the page", "The monthly fee, before the form"],
+      ["Proof", "\"India's No.1\", without a source", "Names and faces of the teachers"],
+      ["Local feel", "One picture of a concert hall abroad", "Our own rooms and pupils, with their permission"],
+      ["Claims", "The ads say 50% off, the page does not", "One promise everywhere: the first class is free"],
+      ["Buttons and pop-ups", "A chat button covers \"Next\" on small phones", "Move it up"],
+      ["Speed", "First words after 5 seconds on a slow phone", "Smaller pictures"],
+      ["After the form", "\"Thank you\". Nothing about what happens next", "Teacher, time, address and a WhatsApp reminder"]
+     ],
+     "page_break": true
+    }
+   ]
+  },
+  {
+   "tab": "Tracking",
+   "title": "Tracking check",
+   "question": "Can each platform see a booking?",
+   "insight": "Google Ads and GA4 agree within 6%. Meta counts a form that is opened and not a class that is booked, so it looks for the wrong people.",
+   "look": "Status is one of: Working, Needs care, Not working, Not set up. What Google Ads counts as a result: main actions only, no page view or button click among them, nothing counted twice; Main and secondary actions: one main action per goal, the rest secondary; Goals used by each campaign: account default or its own, and whether that fits the campaign; Auto-tagging and the Google click ID: on, and still in the link when the page has loaded; Enhanced conversions and offline sales: on, or sales sent back to Google; Consent signals: arriving, where the law asks for them; Pixel on the website: active, with the same ID that is on the page; Events Meta receives: the real result among them, last time received, no doubles; Conversions API: sending, with an event ID so that nothing counts twice; Custom conversions: each one still receives data, and what it counts; What the ad sets are asked to bring: the event behind each ad set, against the real result; Key events: only real results, not scrolls or visits; How long GA4 keeps details: 2 or 14 months; Links to Google Ads, Search Console and Play: linked; Own team's visits and test traffic: filtered out; Payment and login sites in the sources: left out as sources, one visit kept across domains; Live tags and their IDs: each ID belongs to this brand, nothing fires twice; When the result tag fires: after the result is real, not on the button; Changes not yet published: how many, since when; Tags on the live page: seen in the public tag file and with a test click ID; Ad source kept with the lead or order: UTMs and click IDs saved with each one. A count of 0 can mean nothing happened or nothing is counted: find out which.",
+   "tables": [
+    {
+     "title": "Checks",
+     "columns": [{"head": "What", "w": 36}, {"head": "Where", "w": 20}, {"head": "Status", "w": 14}, {"head": "What we saw", "w": 58}, {"head": "What to do", "w": 50}],
+     "rows": [
+      ["What Google Ads counts as a result", "Google Ads", "Working", "Trial class booked is the only main action", "Nothing"],
+      ["Main and secondary actions", "Google Ads", "Working", "Page view: contact is secondary", "Nothing"],
+      ["Goals used by each campaign", "Google Ads", "Working", "All use the account default", "Nothing"],
+      ["Auto-tagging and the Google click ID", "Google Ads", "Working", "On", "Keep it on"],
+      ["Enhanced conversions and offline sales", "Google Ads", "Not set up", "Classes paid for are not sent back", "Send paid classes to Google once a week"],
+      ["Consent signals", "Google Ads", "", "", ""],
+      ["Pixel on the website", "Meta Events Manager", "Working", "Fires on all pages", "Nothing"],
+      ["Events Meta receives", "Meta Events Manager", "Needs care", "Lead fires when the form opens", "Move it to the last page of the form"],
+      ["Conversions API", "Meta Events Manager", "Not set up", "No event from the server", "Switch it on, with an event ID"],
+      ["Custom conversions", "Meta Events Manager", "Not working", "Trial page: nothing for 60 days", "Remove it"],
+      ["What the ad sets are asked to bring", "Meta Ads Manager", "Needs care", "Opened forms and clicks", "Ask for bookings"],
+      ["Key events", "GA4", "Needs care", "form_start and scroll are key events too", "Keep trial_booked only"],
+      ["How long GA4 keeps details", "GA4", "Needs care", "2 months", "Set it to 14 months"],
+      ["Links to Google Ads, Search Console and Play", "GA4", "Working", "Google Ads is linked", "Link Search Console"],
+      ["Own team's visits and test traffic", "GA4", "Not set up", "No filter", "Leave out the office"],
+      ["Payment and login sites in the sources", "GA4", "", "", ""],
+      ["Live tags and their IDs", "Tag Manager", "Working", "Five tags, all with our own IDs", "Remove the old chat box"],
+      ["When the result tag fires", "Tag Manager", "Needs care", "GA4 fires after the booking, Meta when the form opens", "Same moment for both"],
+      ["Changes not yet published", "Tag Manager", "Needs care", "3 changes wait", "Check them and publish or drop them"],
+      ["Tags on the live page", "Website", "Working", "GA4, Google Ads and Meta seen", "Nothing"],
+      ["Ad source kept with the lead or order", "Website", "Not set up", "The booking sheet has no ad name", "Save the name tag with each booking"]
+     ],
+     "answer": 3
+    },
+    {"title": "What Google counted in these months", "from": "google_conversions", "by": "action", "columns": ["results", "all_results"], "top": 12},
+    {
+     "title": "Do Google Ads and GA4 agree?",
+     "from": "google_daily",
+     "by": "campaign",
+     "columns": [
+      {"metric": "results", "head": "Google Ads"},
+      {"metric": "results", "from": "ga4_campaigns", "head": "GA4", "where": {}},
+      {"head": "GA4 against Google Ads", "fmt": "pct", "ratio": ["GA4", "Google Ads"]}
+     ],
+     "having": {"results": [20, 1000000000000]},
+     "note": "A small gap is normal."
+    },
+    {
+     "title": "Tags in Tag Manager",
+     "columns": [{"head": "Tag", "w": 34}, {"head": "Kind", "w": 18}, {"head": "When it fires", "w": 34}, {"head": "ID in it", "w": 28}, {"head": "What to do", "w": 50}],
+     "rows": [
+      ["GA4 tag", "Google tag", "All pages", "G-ABCDE12345", "Keep"],
+      ["GA4 trial_booked", "GA4 event", "Trial booked", "", "Keep"],
+      ["Meta pixel", "Own code", "All pages", "123456789012345", "Keep"],
+      ["Meta Lead", "Own code", "Form opened", "", "Fire it when a class is booked"],
+      ["Old chat box", "Own code", "Paused", "", "Delete"]
+     ]
+    }
+   ]
+  },
+  {
+   "tab": "Links and UTMs",
+   "title": "Name tags on links (UTMs)",
+   "question": "Can we tell which ad a person came from?",
+   "insight": "₹1,16,697 of Google's ₹2,74,593 went through links with a name tag, written in two ways. On Meta one ad has a tag. So nobody can see which ad brought a booking.",
+   "look": "Read the links of all ads with spend. Which share of the money has tags, and are they written in one way? Replace the words in capitals with this brand's own before you build.",
+   "tables": [
+    {
+     "title": "What we have today",
+     "columns": [{"head": "Platform", "w": 30}, {"head": "What we saw", "w": 78}, {"head": "What it means", "w": 50}],
+     "rows": [
+      ["Google Ads", "Search only. utm_source is \"google\" and \"Google\", utm_campaign is \"search\" and \"Search\"", "One source shows up as two"],
+      ["Meta Ads", "One ad, with utm_source=fb and utm_medium=paid", "The other seven ads can't be told apart"]
+     ]
+    },
+    {
+     "title": "One rule for every link",
+     "columns": [{"head": "Part", "w": 29}, {"head": "What it tells us", "w": 34}, {"head": "What to write", "w": 55}, {"head": "Example", "w": 42}],
+     "rows": [
+      ["utm_source", "Which platform", "google. On Meta it is filled in by Meta: fb, ig, an", "google"],
+      ["utm_medium", "What kind of link", "cpc, paid_social, message, email, influencer, qr", "cpc"],
+      ["utm_campaign", "Place, who, goal, type and month", "place_who_goal_type_month, small letters only", "raj_parent_booking_search_oct26"],
+      ["utm_content", "Which ad idea", "Short name of the idea and its version", "first-song_v1"],
+      ["utm_term", "The search word or the audience", "Filled in by Google or Meta", "music classes jaipur"]
+     ]
+    },
+    {
+     "title": "Words to use in the campaign name",
+     "columns": [{"head": "Place in the name", "w": 26}, {"head": "Words", "w": 86}],
+     "rows": [["Place", "raj, mp"], ["Who", "parent, learner, all"], ["Goal", "booking, visit"], ["Type", "search, pmax, meta"], ["Month", "oct26, nov26, dec26"]]
+    },
+    {
+     "title": "Ready to paste",
+     "columns": [{"head": "Where", "w": 28}, {"head": "What to paste", "w": 98}, {"head": "Note", "w": 36}],
+     "rows": [
+      [
+       "Google Ads, Final URL suffix",
+       "utm_source=google&utm_medium=cpc&utm_campaign=raj_parent_booking_search_oct26&utm_content={creative}&utm_term={keyword}",
+       "Write each campaign's own name. Keep auto-tagging on"
+      ],
+      [
+       "Meta, URL parameters",
+       "utm_source={{site_source_name}}&utm_medium=paid_social&utm_campaign={{campaign.name}}&utm_content={{ad.name}}&utm_term={{adset.name}}",
+       "Name the campaign right before its first ad goes live, because Meta keeps the first name"
+      ],
+      ["Message on WhatsApp or SMS", "utm_source=whatsapp&utm_medium=message&utm_campaign=raj_parent_booking_share_oct26", "One for each message"],
+      ["Poster or event with a QR code", "utm_source=event&utm_medium=qr&utm_campaign=raj_all_visit_concert_nov26", "One QR code for each event"]
+     ]
+    }
+   ]
+  },
+  {
+   "tab": "Gaps",
+   "title": "Gaps",
+   "question": "What is missing, and what does it cost us?",
+   "insight": "The longer form is the largest gap. It costs about 86 bookings a week.",
+   "look": "Tracking, campaigns, creatives, audiences, page, app, overall. Largest cost first. Write what is missing, never whose mistake it was. Every gap needs a line in Recommendations.",
+   "tables": [
+    {
+     "title": "",
+     "columns": [{"head": "No.", "w": 6, "fmt": "num"}, {"head": "Area", "w": 14}, {"head": "Gap", "w": 44}, {"head": "What we saw", "w": 60}, {"head": "What it leads to", "w": 56}],
+     "rows": [
+      [1, "Form", "A page for the school and a parent's number comes before the booking", "1,269 people saw it, 550 went on", "About 86 fewer bookings a week"],
+      [2, "Tracking", "Meta counts an opened form as a result", "2,171 opened forms, 282 bookings", "Meta looks for people who open forms, not for people who book"],
+      [3, "Places", "Ads run in all of India", "35% of the money outside the two states", "They gave 6% of the bookings"],
+      [4, "Campaigns", "Performance Max picks the searches", "It met people who look for free songs and ringtones", "₹800 for a booking"],
+      [5, "Ads", "Two ads speak to parents", "86% of the opened forms with 39% of Meta's money", "Four other ads take the money and bring little"],
+      [6, "Page", "No fee, no town and no teacher on the first screen", "1.2 bookings from 100 visits on the home page", "Parents leave to look for the fee"],
+      [7, "Tracking", "The booking sheet has no ad name", "Links are tagged for 42% of Google's money and one Meta ad", "Nobody can say which ad brought a paying pupil"],
+      [8, "Overall", "No ad reminds people who opened the form", "One audience is in use: everybody who visited in 30 days", "People who were close to booking see the same ads as all others"]
+     ],
+     "number": true
+    }
+   ]
+  },
+  {
+   "tab": "Recommendations",
+   "title": "Recommendations",
+   "question": "What should we do, and in what order?",
+   "insight": "Shorten the form and count bookings first. Every other change can only be judged after that.",
+   "look": "In the order of work: counting first, then what already works, then the page, then new money. Each line closes a gap and says how we will know.",
+   "tables": [
+    {
+     "title": "",
+     "columns": [
+      {"head": "No.", "w": 6, "fmt": "num"},
+      {"head": "What", "w": 36},
+      {"head": "Closes", "w": 12},
+      {"head": "How", "w": 72},
+      {"head": "Who", "w": 24},
+      {"head": "When", "w": 14},
+      {"head": "How we will know", "w": 40}
+     ],
+     "rows": [
+      [1, "Take the school page out of the form", "1", "Ask for the school after the class is booked", "Raagbox, website", "October", "150 bookings a week again"],
+      [2, "Count a booking on Meta", "2", "Move the Lead tag to the last page. Send the same event from the server", "Agency and website", "October", "Meta and GA4 agree within 10%"],
+      [3, "Show ads in the two states only", "3", "Change the location on every campaign to people who live there", "Agency", "October", "Less than 5% outside"],
+      [4, "Stop the click campaign, and keep Performance Max only for one test", "4", "Move the money to Search. YouTube stays off", "Agency", "October", "₹250 or less for a booking"],
+      [5, "New films for parents", "5", "Three children, two teachers, then a parent. 20 to 30 seconds each", "Raagbox and agency", "November", "₹50 or less for an opened form"],
+      [6, "A page for each town", "6", "Teacher, fee, address and free first class on the first screen", "Raagbox, website", "November", "3 bookings from 100 visits"],
+      [7, "One name tag rule", "7", "See Links and UTMs. Save the tag with each booking", "Agency and website", "October", "Every booking has an ad name"],
+      [8, "Remind people who opened the form", "8", "One ad with the teacher for 14 days after the visit", "Agency", "December", "₹200 or less for a booking"]
+     ],
+     "number": true
+    }
+   ]
+  },
+  {
+   "tab": "A-B tests",
+   "title": "A/B tests",
+   "question": "What should we test, and in what order?",
+   "insight": "A test needs about 100 results on each side. On the website that takes two to three weeks. Meta brings about 22 bookings a week, so its tests are judged on opened forms or run for two months.",
+   "look": "One question each, one thing changed, both sides at the same time. About 100 results a side show a difference of a third. If the volume is too low, say so and test an earlier step.",
+   "tables": [
+    {
+     "title": "",
+     "columns": [
+      {"head": "No.", "w": 6, "fmt": "num"},
+      {"head": "What we want to know", "w": 42},
+      {"head": "Version A", "w": 40},
+      {"head": "Version B", "w": 40},
+      {"head": "Where", "w": 26},
+      {"head": "What decides it", "w": 32},
+      {"head": "When", "w": 18}
+     ],
+     "rows": [
+      [1, "Does the short form bring more bookings?", "The form as it is today", "The form without the school page", "Website", "Bookings from 100 people who start", "October"],
+      [
+       2,
+       "Does Search work better on its own?",
+       "Google picks the searches, inside Performance Max",
+       "Our own Search campaign, with free songs left out",
+       "Google, Jaipur",
+       "Cost of a booking",
+       "October"
+      ],
+      [3, "Does the fee on the page help?", "The page without the fee", "The page with the monthly fee", "Website", "Bookings from 100 visits", "November"],
+      [4, "What should Meta look for?", "Opened forms", "Booked classes", "Meta", "Cost of a booking in GA4", "November and December"],
+      [5, "Whom should the ad show?", "A child", "A teacher", "Meta, parents", "Cost of an opened form", "November"],
+      [6, "Does a reminder bring people back?", "No reminder", "The teacher's film for 14 days", "Meta", "Bookings from people who opened the form", "December"]
+     ],
+     "number": true,
+     "answer": 6
+    }
+   ]
+  }
+ ]
+}

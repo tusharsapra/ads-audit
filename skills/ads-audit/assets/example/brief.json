@@ -1,0 +1,66 @@
+{
+ "brand": "Raagbox (invented)",
+ "logo": "none",
+ "have": [
+  "google",
+  "meta",
+  "ga4",
+  "gtm",
+  "website"
+ ],
+ "access": "exports",
+ "currency": "INR",
+ "focus": [
+  "2026-06-29",
+  "2026-09-27"
+ ],
+ "year": [
+  "2026-01-01",
+  "2026-09-27"
+ ],
+ "plan_months": [
+  "October 2026",
+  "November 2026",
+  "December 2026"
+ ],
+ "result": [
+  "booking",
+  "bookings"
+ ],
+ "count": {
+  "google": "results",
+  "meta": "leads",
+  "ga4": "results"
+ },
+ "count_name": {
+  "meta": [
+   "opened form",
+   "opened forms"
+  ]
+ },
+ "ga4_event": "trial_booked",
+ "core_markets": {
+  "primary": [
+   "Rajasthan"
+  ],
+  "secondary": [
+   "Madhya Pradesh"
+  ],
+  "names": {}
+ },
+ "priority": {
+  "name": "Parents",
+  "field": "age",
+  "values": [
+   "35 to 44",
+   "45 to 54"
+  ],
+  "others": "Everyone else"
+ },
+ "reader": "The two founders. They teach music and do not know ad words",
+ "never_write": [
+  "Some One",
+  "someone@agency.example"
+ ],
+ "files": {}
+}

@@ -1,0 +1,23 @@
+# Client work stays on your computer. Only the invented example belongs here.
+*.csv
+*.tsv
+*.xls
+*.xlsx
+*.xlsm
+*.docx
+*.pdf
+exports/
+pages/
+pictures/
+brief.json
+sheet.json
+plan.json
+tables.txt
+!skills/ads-audit/assets/example/
+!skills/ads-audit/assets/example/**
+
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db
+~$*

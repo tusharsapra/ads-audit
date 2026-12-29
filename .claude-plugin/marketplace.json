@@ -1,0 +1,12 @@
+{
+  "name": "ads-audit",
+  "description": "The ads-audit skill for Claude: a full audit of a brand's Google and Meta ads, with a plan of action.",
+  "owner": { "name": "ads-audit contributors" },
+  "plugins": [
+    {
+      "name": "ads-audit",
+      "source": "./",
+      "description": "Audits a brand's Google and Meta ads from whatever access there is, explains the findings in the chat, and makes an audit spreadsheet and a short plan of action in Word. Never changes anything in an ad account."
+    }
+  ]
+}
